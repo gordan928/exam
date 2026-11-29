@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <!-- 載入外部題庫 JS 檔 -->
-  <script src="questions.js"></script>
+  <!-- 自動載入外部題庫檔 questions.js（加上時間戳記避免瀏覽器快取舊題庫） -->
+  <script>document.write('<script src="questions.js?t=' + Date.now() + '"><\/script>');</script>
   <style>
     :root {
       --primary: #10b981;
