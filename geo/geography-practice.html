@@ -1049,6 +1049,38 @@
       `;
       grid.appendChild(fullCard);
 
+      // 依課別整課分組（若題庫包含多課，自動提供「整課完整練習」卡片）
+      const lessonMap = new Map();
+      allQuestions.forEach(q => {
+        const m = String(q.exam || "").match(/^(第\d+課\s*[^（\(]+)/);
+        if (m) {
+          const lName = m[1].trim();
+          if (!lessonMap.has(lName)) lessonMap.set(lName, []);
+          lessonMap.get(lName).push(q);
+        }
+      });
+
+      if (lessonMap.size > 1) {
+        const lessonIcons = ["⛰️", "🌊", "🌦️", "🌱"];
+        let lIdx = 0;
+        lessonMap.forEach((items, lessonTitle) => {
+          const lCard = document.createElement("button");
+          lCard.className = "menu-card full-exam";
+          lCard.onclick = () => startQuiz(`📚 ${lessonTitle}（全課 ${items.length} 題）`, items, false);
+          const imgCnt = items.filter(q => q.img || (q.imgKey && customImages[q.imgKey])).length;
+          lCard.innerHTML = `
+            <div class="menu-icon">${lessonIcons[lIdx % lessonIcons.length]}</div>
+            <div class="menu-info">
+              <div class="menu-title">${lessonTitle}（整課完整練習）</div>
+              <div class="menu-desc">包含本課所有會考精選、基礎、進階與題組 · 共 ${items.length} 題（含 ${imgCnt} 題附圖）</div>
+            </div>
+            <div class="menu-arrow">→</div>
+          `;
+          grid.appendChild(lCard);
+          lIdx++;
+        });
+      }
+
       // 依 exam 分組
       const groups = new Map();
       allQuestions.forEach(q => {
