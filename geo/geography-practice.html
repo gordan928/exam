@@ -772,11 +772,12 @@
       cursor: zoom-out;
     }
     .lightbox img {
-      max-width: 95vw;
-      max-height: 90vh;
+      width: min(820px, 90vw);
+      max-height: 85vh;
+      object-fit: contain;
       border-radius: 12px;
       background: #ffffff;
-      padding: 8px;
+      padding: 12px;
       box-shadow: 0 25px 50px -12px rgba(0,0,0,0.45);
     }
 
